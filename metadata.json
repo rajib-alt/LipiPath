@@ -1,0 +1,6 @@
+{
+  "name": "LipiPath",
+  "description": "Minimalist Bangla (Bijoy) and English typing tutor and exam simulator for Bangladesh government jobs (Grade 15 and above) with visual hand placement guide, previous year passages, and local progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

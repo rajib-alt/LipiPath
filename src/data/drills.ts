@@ -1,0 +1,118 @@
+import type { LessonItem } from '../types';
+
+/**
+ * Specialized Bangladesh government exam speed drills targeting the three
+ * areas beginners lose the most marks on in Bijoy Bangla:
+ *  1) Conjuncts (যুক্তাক্ষর): ক্ষ, জ্ঞ, ত্র, প্র, ক্ত, ন্ত, ম্প, দ্ধ, স্ব, ষ্ট, স্থ
+ *  2) Kar-signs & Reph (কার-চিহ্ন ও রেফ): pre-kars (ি, ে, ৈ), split kars (ো, ৌ), র্
+ *  3) Bangla Digits, Dates, Currency & Official Memo Codes (০–৯, ৳, :, ., /, -)
+ */
+export interface FocusedDrill extends LessonItem {
+  category: 'conjuncts' | 'kars' | 'digits';
+  categoryLabel: string;
+}
+
+export const FOCUSED_BANGLA_DRILLS: FocusedDrill[] = [
+  {
+    id: 'drill-bn-conj-1',
+    language: 'bn',
+    stage: 9,
+    stageTitle: 'Focused Exam Drills',
+    order: 1,
+    category: 'conjuncts',
+    categoryLabel: 'Conjuncts (যুক্তাক্ষর)',
+    title: 'Core Exam Conjuncts (ক্ষ, জ্ঞ, ত্র, প্র)',
+    titleBn: 'যুক্তাক্ষর অনুশীলন ১',
+    description: 'High-frequency conjunct clusters appearing in almost every Grade 13–16 passage.',
+    focusKeys: ['G', 'Z', 'N', 'I', 'V'],
+    targetWpm: 16,
+    targetAccuracy: 95,
+    durationSec: 180,
+    text: 'শিক্ষা বিজ্ঞান মন্ত্রণালয় প্রথম প্রশ্ন প্রস্তুত পত্র কার্যক্রম পক্ষ লক্ষ্য রক্ষা দক্ষতা ক্ষেত্র জ্ঞাপন বিজ্ঞপ্তি সংজ্ঞান প্রজাতন্ত্রী প্রমাণ প্রকল্প প্রশিক্ষণ শিক্ষা বিজ্ঞান মন্ত্রণালয় প্রথম প্রস্তুত।',
+  },
+  {
+    id: 'drill-bn-conj-2',
+    language: 'bn',
+    stage: 9,
+    stageTitle: 'Focused Exam Drills',
+    order: 2,
+    category: 'conjuncts',
+    categoryLabel: 'Conjuncts (যুক্তাক্ষর)',
+    title: 'Office & Legal Conjuncts (ন্ত, ম্প, দ্ধ, স্ব, ষ্ট্র)',
+    titleBn: 'যুক্তাক্ষর অনুশীলন ২',
+    description: 'Complex clusters common in court judgments, memos, and finance ministry tests.',
+    focusKeys: ['G', 'H', 'B', 'K', 'T'],
+    targetWpm: 16,
+    targetAccuracy: 95,
+    durationSec: 180,
+    text: 'অত্যন্ত সিদ্ধান্ত কম্পিউটার সম্পাদক স্বচ্ছতা স্বাধীন স্বাস্থ্য রাষ্ট্র দপ্তর ব্যবস্থা উন্নয়ন সম্পর্ক অত্যন্ত গুরুত্বপূর্ণ শুদ্ধ বক্তব্য নিশ্চিতকরণ সম্পন্ন স্বাক্ষর কর্তৃপক্ষ।',
+  },
+  {
+    id: 'drill-bn-kar-1',
+    language: 'bn',
+    stage: 9,
+    stageTitle: 'Focused Exam Drills',
+    order: 3,
+    category: 'kars',
+    categoryLabel: 'Kar-Signs & Reph',
+    title: 'Pre-Kars & Post-Kars Speed Switch (ি ী ে ৈ ু ূ)',
+    titleBn: 'কার-চিহ্ন অনুশীলন ১',
+    description: 'Build automatic muscle memory for typing ি/ে/ৈ before the consonant and ী/ু/ূ after.',
+    focusKeys: ['D', 'C', 'S', 'A'],
+    targetWpm: 18,
+    targetAccuracy: 95,
+    durationSec: 180,
+    text: 'কি কী কে কৈ দি দী দে দৈ নি নী নে নৈ বি বী বে বৈ সি সী সে সৈ লিখিত নীতি নির্ভুল দাপ্তরিক বেতন সেবা কেন্দ্র ক্ষেত্রে গুরুত্বপূর্ণ মূলত সুতরাং পুনরায়।',
+  },
+  {
+    id: 'drill-bn-kar-2',
+    language: 'bn',
+    stage: 9,
+    stageTitle: 'Focused Exam Drills',
+    order: 4,
+    category: 'kars',
+    categoryLabel: 'Kar-Signs & Reph',
+    title: 'Split Kars & Reph Rhythm (ো ৌ র্)',
+    titleBn: 'কার-চিহ্ন ও রেফ অনুশীলন',
+    description: 'Master Bijoy split kars (C+letter+F for ো, C+letter+Shift+X for ৌ) and Reph (Shift+A).',
+    focusKeys: ['C', 'F', 'X', 'A'],
+    targetWpm: 16,
+    targetAccuracy: 95,
+    durationSec: 180,
+    text: 'কোন কোমল মৌলিক পৌরসভা গৌরব কৌশল ঘোষণা যোগাযোগ কর্মকর্তা কর্মচারী বর্তমান নির্ভুল কর্তৃপক্ষ সর্বোচ্চ শর্ত সর্বদা অর্থনীতি ধর্ম বর্গ পর্যায় আলোচনা।',
+  },
+  {
+    id: 'drill-bn-digits-1',
+    language: 'bn',
+    stage: 9,
+    stageTitle: 'Focused Exam Drills',
+    order: 5,
+    category: 'digits',
+    categoryLabel: 'Bangla Digits & Memos',
+    title: 'Memo Numbers, Dates & Currency (০–৯, ৳)',
+    titleBn: 'সংখ্যা ও স্মারক নং',
+    description: 'Practice realistic Bangladesh govt circular memo codes, dates, percentages, and pay scales.',
+    focusKeys: ['0', '1', '2', '4', '5'],
+    targetWpm: 15,
+    targetAccuracy: 95,
+    durationSec: 180,
+    text: 'স্মারক নং: ০৫.০০.০০০০.১২৩.৪৫.২০২৬-১০৯। তারিখ: ১৮/১২/২০২৬। বেতন স্কেল ৳৯,৩০০-২২,৪৯০ এবং গ্রেড-১৫ ৳৯,৭০০। নির্ধারিত ভুলের সীমা ৫%। পৃষ্ঠা নং-০২, তালিকা-০১, মোট পদ ২৪টি।',
+  },
+  {
+    id: 'drill-bn-digits-2',
+    language: 'bn',
+    stage: 9,
+    stageTitle: 'Focused Exam Drills',
+    order: 6,
+    category: 'digits',
+    categoryLabel: 'Bangla Digits & Memos',
+    title: 'Bangla Numerical Data Entry Drill',
+    titleBn: 'দ্রুত সংখ্যা এন্ট্রি',
+    description: 'Data entry operator drill covering serial numbers, ratios, and financial amounts.',
+    focusKeys: ['3', '6', '7', '8', '9'],
+    targetWpm: 18,
+    targetAccuracy: 95,
+    durationSec: 120,
+    text: '১০ ২১ ৩২ ৪৩ ৫৪ ৬৫ ৭৬ ৮৭ ৯৮ ০৯। ২০২৪-২০২৫ অর্থবছরের বাজেট ৳৪৫,৬৭৮। ১ম ধাপ: ২০ শব্দ, ২য় ধাপ: ৩০ শব্দ, ৩য় ধাপ: ৪০ শব্দ। সময় ১০ মিনিট, তারিখ ০১/০৭/২০২৬।',
+  },
+];
