@@ -31,12 +31,12 @@
   }
 
   html.dark {
-    --paper-bg: #32291a;
-    --paper-surface: #3f3422;
-    --paper-recessed: #272014;
-    --paper-border: #766646;
-    --paper-ink: #fff6d6;
-    --paper-muted: #e0cc98;
+    --paper-bg: #1b1c1e;
+    --paper-surface: #232427;
+    --paper-recessed: #16171a;
+    --paper-border: #3a3d44;
+    --paper-ink: #e8e6df;
+    --paper-muted: #aeaba2;
   }
 
   html {
@@ -60,16 +60,15 @@
   }
 
   html.dark body {
-    letter-spacing: 0.008em;
+    letter-spacing: 0.005em;
     background-color: var(--paper-bg);
     color: var(--paper-ink);
-    /* Warm sepia-amber handmade paper grain (no cool charcoal speckle) */
+    /* Ultra-subtle matte grain for calm, headache-free night reading */
     background-image:
-      radial-gradient(ellipse at 18% 0%, rgba(235, 196, 108, 0.16) 0%, transparent 58%),
-      radial-gradient(ellipse at 84% 100%, rgba(196, 154, 68, 0.11) 0%, transparent 58%),
-      url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.85  0 0 0 0 0.72  0 0 0 0 0.42  0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: no-repeat, no-repeat, repeat;
-    background-size: 100% 100%, 100% 100%, 180px 180px;
+      radial-gradient(ellipse at 20% 0%, rgba(232, 230, 223, 0.03) 0%, transparent 55%),
+      url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.88  0 0 0 0 0.86  0 0 0 0 0.82  0 0 0 0.022 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat;
+    background-size: 100% 100%, 180px 180px;
   }
 
   h1, h2, h3 {
@@ -84,38 +83,82 @@
   background-size: 160px 160px;
 }
 
-/* Brighter warm-amber dark surfaces + high-contrast text/borders across all components */
-html.dark .dark\:bg-\[\#292318\] { background-color: #32291a; }
-html.dark .dark\:bg-\[\#292318\]\/92 { background-color: rgba(50, 41, 26, 0.92); }
-html.dark .dark\:bg-\[\#362E20\] { background-color: #3f3422; }
-html.dark .dark\:bg-\[\#3D3424\] { background-color: #463a26; }
-html.dark .dark\:bg-\[\#241F15\] { background-color: #2b2316; }
-html.dark .dark\:bg-\[\#211C13\] { background-color: #2a2215; }
-html.dark .dark\:bg-\[\#3F3625\] { background-color: #4a3d28; }
-html.dark .dark\:bg-\[\#4C422E\] { background-color: #5a4b32; }
+/* Suppress coarse noise overlay inside cards in dark mode so glyphs stay razor-sharp */
+html.dark .paper-texture {
+  background-image: none;
+}
 
-html.dark .dark\:text-slate-100 { color: #fff8de; }
-html.dark .dark\:text-slate-200 { color: #f8ebc6; }
-html.dark .dark\:text-slate-300 { color: #ecdcad; }
-html.dark .dark\:text-slate-400 { color: #decb96; }
-html.dark .dark\:text-slate-500 { color: #ceb77f; }
-html.dark .dark\:text-slate-600 { color: #bda36b; }
-html.dark .dark\:text-white { color: #fffcf0; }
+/* Calm matte warm-charcoal dark mode surfaces, crisp soft-parchment ink, muted sage-teal accents */
+html.dark .dark\:bg-\[\#32291A\],
+html.dark .dark\:bg-\[\#292318\] { background-color: #1b1c1e; }
+html.dark .dark\:bg-\[\#292318\]\/92 { background-color: rgba(27, 28, 30, 0.92); }
+html.dark .dark\:bg-\[\#362E20\] { background-color: #232427; }
+html.dark .dark\:bg-\[\#3D3424\] { background-color: #282a2e; }
+html.dark .dark\:bg-\[\#241F15\],
+html.dark .dark\:bg-\[\#221C13\],
+html.dark .dark\:bg-\[\#231E15\],
+html.dark .dark\:bg-\[\#211C13\] { background-color: #17181b; }
+html.dark .dark\:bg-\[\#3F3625\] { background-color: #2b2d32; }
+html.dark .dark\:bg-\[\#423826\],
+html.dark .dark\:bg-\[\#423927\],
+html.dark .dark\:bg-\[\#4A402C\],
+html.dark .dark\:bg-\[\#4C422E\] { background-color: #32353b; }
+html.dark .dark\:bg-\[\#1E473E\] { background-color: #233834; }
 
-html.dark .dark\:hover\:text-slate-100:hover { color: #fffbe8; }
-html.dark .dark\:hover\:text-slate-200:hover { color: #f9efd1; }
+html.dark .dark\:hover\:bg-\[\#423927\]:hover,
+html.dark .dark\:hover\:bg-\[\#433927\]:hover,
+html.dark .dark\:hover\:bg-\[\#453B29\]:hover { background-color: #2e3036; }
+html.dark .dark\:hover\:bg-\[\#433927\]\/60:hover { background-color: rgba(46, 48, 54, 0.65); }
+
+/* Muted sage-teal accent (avoids neon cyan glare & chromatic vibration on dark backgrounds) */
+html.dark .dark\:bg-\[\#14B8A6\] { background-color: #4b9b8e; }
+html.dark .dark\:hover\:bg-\[\#2DD4BF\]:hover { background-color: #5aafa1; }
+html.dark .dark\:bg-\[\#2DD4BF\] { background-color: #62b3a6; }
+html.dark .dark\:bg-\[\#2DD4BF\]\/45 { background-color: rgba(98, 179, 166, 0.36); }
+html.dark .dark\:bg-\[\#D8C594\] { background-color: #9ea0a6; }
+
+html.dark .dark\:text-\[\#FFF6D6\],
+html.dark .dark\:text-\[\#FFF5D6\],
+html.dark .dark\:text-\[\#FFF8E2\] { color: #e8e6df; }
+html.dark .dark\:text-\[\#DECDA0\] { color: #a7a49b; }
+html.dark .dark\:text-\[\#D1C194\] { color: #8f8c83; }
+html.dark .dark\:text-\[\#2DD4BF\],
+html.dark .dark\:text-\[\#5EEAD4\] { color: #72c2b4; }
+html.dark .dark\:text-\[\#1A150B\] { color: #0f1715; }
+html.dark .dark\:text-\[\#1A150B\]\/80 { color: rgba(15, 23, 21, 0.8); }
+html.dark .dark\:text-\[\#1A150B\]\/85 { color: rgba(15, 23, 21, 0.86); }
+
+html.dark .dark\:text-slate-100 { color: #e8e6df; }
+html.dark .dark\:text-slate-200 { color: #d8d5cc; }
+html.dark .dark\:text-slate-300 { color: #c4c0b6; }
+html.dark .dark\:text-slate-400 { color: #a7a49b; }
+html.dark .dark\:text-slate-500 { color: #8c8980; }
+html.dark .dark\:text-slate-600 { color: #78756e; }
+html.dark .dark\:text-white { color: #f2f0ea; }
+
+html.dark .dark\:hover\:text-slate-100:hover { color: #f2f0ea; }
+html.dark .dark\:hover\:text-slate-200:hover { color: #e8e6df; }
 html.dark .dark\:hover\:text-white:hover { color: #ffffff; }
 
 html.dark .dark\:border-slate-700,
-html.dark .dark\:border-slate-700\/80 { border-color: #84724e; }
+html.dark .dark\:border-slate-700\/80 { border-color: #3f4249; }
 html.dark .dark\:border-slate-800,
 html.dark .dark\:border-slate-800\/80,
-html.dark .dark\:border-slate-800\/70 { border-color: #6b5c3e; }
-html.dark .dark\:divide-slate-800\/70 > :not(:last-child) { border-color: #5b4d33; }
+html.dark .dark\:border-slate-800\/70 { border-color: #31343a; }
+html.dark .dark\:border-\[\#786848\] { border-color: #3e4148; }
+html.dark .dark\:border-\[\#14B8A6\] { border-color: #4b9b8e; }
+html.dark .dark\:border-\[\#2DD4BF\] { border-color: #62b3a6; }
+html.dark .dark\:border-\[\#2DD4BF\]\/30 { border-color: rgba(98, 179, 166, 0.28); }
+html.dark .dark\:border-\[\#2DD4BF\]\/40 { border-color: rgba(98, 179, 166, 0.36); }
+html.dark .dark\:border-\[\#2DD4BF\]\/60 { border-color: rgba(98, 179, 166, 0.52); }
+html.dark .dark\:border-\[\#2DD4BF\]\/70 { border-color: rgba(98, 179, 166, 0.62); }
+html.dark .dark\:hover\:border-\[\#2DD4BF\]:hover { border-color: #62b3a6; }
+html.dark .dark\:decoration-\[\#3DE6D0\] { text-decoration-color: #62b3a6; }
+html.dark .dark\:divide-slate-800\/70 > :not(:last-child) { border-color: #2f3238; }
 
 html.dark .dark\:bg-slate-800,
 html.dark .dark\:bg-slate-800\/70,
-html.dark .dark\:bg-slate-800\/80 { background-color: #4d402a; }
+html.dark .dark\:bg-slate-800\/80 { background-color: #2e3036; }
 
 /* Raise light-mode paper card sheen so cards sit warmly on cream-yellow paper */
 html:not(.dark) .bg-white {
@@ -150,7 +193,7 @@ html:not(.dark) .bg-white {
   }
 }
 
-/* Warm archival paper scrollbars */
+/* Calm scrollbars */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
@@ -170,9 +213,9 @@ html:not(.dark) .bg-white {
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: rgba(224, 198, 128, 0.38);
+  background: rgba(174, 171, 162, 0.28);
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(224, 198, 128, 0.58);
+  background: rgba(174, 171, 162, 0.45);
 }

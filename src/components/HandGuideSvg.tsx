@@ -14,25 +14,25 @@ export function HandGuideSvg({ activeFinger, shiftFinger, compact = true }: Hand
 
   const fingerFill = (id: FingerId) => {
     if (isHighlighted(id)) return FINGER_INFO[id].accentHex;
-    if (isShiftFinger(id)) return '#0F766E';
+    if (isShiftFinger(id)) return '#4B9B8E';
     return 'currentColor';
   };
 
   const fingerOpacity = (id: FingerId) => {
-    if (isHighlighted(id)) return 1;
-    if (isShiftFinger(id)) return 0.85;
-    return 0.16;
+    if (isHighlighted(id)) return 0.92;
+    if (isShiftFinger(id)) return 0.8;
+    return 0.12;
   };
 
   const fingerStroke = (id: FingerId) => {
     if (isHighlighted(id)) return FINGER_INFO[id].accentHex;
-    if (isShiftFinger(id)) return '#0F766E';
+    if (isShiftFinger(id)) return '#4B9B8E';
     return 'currentColor';
   };
 
   const strokeOpacity = (id: FingerId) => {
-    if (isHighlighted(id) || isShiftFinger(id)) return 1;
-    return 0.44;
+    if (isHighlighted(id) || isShiftFinger(id)) return 0.95;
+    return 0.34;
   };
 
   const height = compact ? 72 : 124;
