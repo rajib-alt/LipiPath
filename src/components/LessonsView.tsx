@@ -14,6 +14,8 @@ interface LessonsViewProps {
 
 export function LessonsView({ defaultLanguage, results, onStartLesson }: LessonsViewProps) {
   const [tab, setTab] = useState<LessonTabFilter>(defaultLanguage);
+  const bnCount = useMemo(() => LESSONS.filter((l) => l.language === 'bn').length, []);
+  const enCount = useMemo(() => LESSONS.filter((l) => l.language === 'en').length, []);
 
   const grouped = useMemo(() => {
     if (tab === 'drills') {
@@ -82,41 +84,49 @@ export function LessonsView({ defaultLanguage, results, onStartLesson }: Lessons
         </div>
 
         <div className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#211C13]" role="group" aria-label="Lesson language filter">
-          <button
-            type="button"
-            onClick={() => setTab('bn')}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-              tab === 'bn'
-                ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            Bangla · 10
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('en')}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-              tab === 'en'
-                ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            English · 8
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('drills')}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
-              tab === 'drills'
-                ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-            }`}
-          >
-            Focused Drills · {FOCUSED_BANGLA_DRILLS.length}
-          </button>
+            <button
+              type="button"
+              onClick={() => setTab('bn')}
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                tab === 'bn'
+                  ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }`}
+            >
+              Bangla · {bnCount}
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('en')}
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                tab === 'en'
+                  ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }`}
+            >
+              English · {enCount}
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('drills')}
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                tab === 'drills'
+                  ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+              }`}
+            >
+              Focused Drills · {FOCUSED_BANGLA_DRILLS.length}
+            </button>
+          </div>
         </div>
-      </div>
+
+        {/* Calm Beginner Guidance Strip (for untimed lessons) */}
+        {tab !== 'drills' && (
+          <div className="paper-texture rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#362E20] px-5 py-3.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong className="text-slate-900 dark:text-slate-100">New to touch typing?</strong>{' '}
+            All {tab === 'bn' ? 'Bangla' : 'English'} lessons are <strong className="text-slate-900 dark:text-slate-100">untimed</strong>. Start at Lesson 01, feel the bumps on <strong className="font-mono">F</strong> and <strong className="font-mono">J</strong> with your index fingers, and follow the highlighted finger guide below the keyboard. Accuracy comes first — speed follows naturally.
+          </div>
+        )}
 
       {/* Stage Lists */}
       <div className="flex flex-col gap-10">
@@ -171,15 +181,33 @@ export function LessonsView({ defaultLanguage, results, onStartLesson }: Lessons
 
                     <div className="flex items-center justify-between gap-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
                       <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono-nums">
-                        <span>Target {lesson.targetWpm} WPM</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{lesson.targetAccuracy}%</span>
-                        {stat && (
+                        {tab === 'drills' ? (
                           <>
+                            <span>Target {lesson.targetWpm} WPM</span>
                             <span aria-hidden="true">·</span>
-                            <span className="text-slate-800 dark:text-slate-200 font-medium">
-                              Best {stat.wpm} WPM
-                            </span>
+                            <span>{lesson.targetAccuracy}%</span>
+                            {stat && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span className="text-slate-800 dark:text-slate-200 font-medium">
+                                  Best {stat.wpm} WPM
+                                </span>
+                              </>
+                            )}
+                          </>
+                        ) : (
+                          <>
+                            <span>Untimed</span>
+                            <span aria-hidden="true">·</span>
+                            <span>Goal {lesson.targetAccuracy}% acc</span>
+                            {stat && (
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span className="text-slate-800 dark:text-slate-200 font-medium">
+                                  Best {stat.accuracy}%
+                                </span>
+                              </>
+                            )}
                           </>
                         )}
                       </div>

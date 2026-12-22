@@ -147,22 +147,24 @@ export default function App() {
   };
 
   const handleStartLesson = (lesson: LessonItem) => {
+    const isDrill = lesson.id.startsWith('drill-');
     setMockExamState(null);
     setSavedState((prev) => ({ ...prev, preferredLanguage: lesson.language }));
     setViewMode('guided');
     setSession({
-      sourceType: lesson.id.startsWith('drill-') ? 'drill' : 'lesson',
+      sourceType: isDrill ? 'drill' : 'lesson',
       sourceId: lesson.id,
-      title: lesson.id.startsWith('drill-')
+      title: isDrill
         ? lesson.title
         : `Lesson ${String(lesson.order).padStart(2, '0')} · ${lesson.title}`,
       subtitle: lesson.stageTitle,
       language: lesson.language,
       text: lesson.text,
-      durationSec: lesson.durationSec,
-      targetWpm: lesson.targetWpm,
+      durationSec: isDrill ? lesson.durationSec : 0,
+      targetWpm: isDrill ? lesson.targetWpm : 0,
       targetAccuracy: lesson.targetAccuracy,
       backspaceMode: 'allowed',
+      untimed: !isDrill,
     });
     setActiveTab('practice');
   };

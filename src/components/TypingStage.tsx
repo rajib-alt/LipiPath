@@ -60,6 +60,7 @@ export interface ActiveSessionConfig {
   targetWpm: number;
   targetAccuracy: number;
   backspaceMode: BackspaceMode;
+  untimed?: boolean;
 }
 
 export interface SessionCompletionPayload {
@@ -251,6 +252,7 @@ export function TypingStage({
 
     const diff = buildWordDiff(session.text, typedUnicode, session.language);
 
+    const isUntimed = Boolean(session.untimed);
     const result: TestResult = {
       id: `res-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       timestamp: new Date().toISOString(),
@@ -260,19 +262,19 @@ export function TypingStage({
       language: session.language,
       grade: session.grade,
       viewMode: 'guided',
-      durationSec: session.durationSec,
+      durationSec: isUntimed ? 0 : session.durationSec,
       elapsedSec: Math.round(safeElapsed),
       grossWpm: exam.rawWpm,
       netWpm: exam.netWpm,
-      accuracy: exam.govtRule.accuracyPct,
+      accuracy: isUntimed ? clusterAccuracyPct : exam.govtRule.accuracyPct,
       keystrokes: totalTyped,
       correctKeys: correctTyped,
-      errors: exam.govtRule.errorWords,
+      errors: isUntimed ? uncorrectedErrors : exam.govtRule.errorWords,
       backspaceUsed: exam.backspaceUsed,
       backspaceMode: activeRule.backspaceMode,
-      targetWpm: session.targetWpm,
-      targetAccuracy: 100 - activeRule.maxErrorPct,
-      passed: exam.passed,
+      targetWpm: isUntimed ? 0 : session.targetWpm,
+      targetAccuracy: isUntimed ? session.targetAccuracy : 100 - activeRule.maxErrorPct,
+      passed: isUntimed ? clusterAccuracyPct >= session.targetAccuracy : exam.passed,
       errorSamples: Array.from(new Set(samplesSnapshot)).slice(0, 8),
       totalWords: exam.govtRule.totalWords,
       correctWords: exam.govtRule.correctWords,
@@ -329,6 +331,7 @@ export function TypingStage({
       penalizeByWholeWord: true,
     });
 
+    const isUntimed = Boolean(session.untimed);
     const result: TestResult = {
       id: `res-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       timestamp: new Date().toISOString(),
@@ -338,19 +341,19 @@ export function TypingStage({
       language: session.language,
       grade: session.grade,
       viewMode: 'paper',
-      durationSec: session.durationSec,
+      durationSec: isUntimed ? 0 : session.durationSec,
       elapsedSec: Math.round(safeElapsed),
       grossWpm: exam.rawWpm,
       netWpm: exam.netWpm,
-      accuracy: exam.govtRule.accuracyPct,
+      accuracy: isUntimed ? exam.clusterAccuracyPct : exam.govtRule.accuracyPct,
       keystrokes: keysSnapshot.length,
       correctKeys: Math.max(0, keysSnapshot.length - analysis.wrongWords * 5),
       errors: exam.govtRule.errorWords,
       backspaceUsed: exam.backspaceUsed,
       backspaceMode: activeRule.backspaceMode,
-      targetWpm: session.targetWpm,
-      targetAccuracy: 100 - activeRule.maxErrorPct,
-      passed: exam.passed,
+      targetWpm: isUntimed ? 0 : session.targetWpm,
+      targetAccuracy: isUntimed ? session.targetAccuracy : 100 - activeRule.maxErrorPct,
+      passed: isUntimed ? exam.clusterAccuracyPct >= session.targetAccuracy : exam.passed,
       errorSamples: analysis.missedSamples,
       totalWords: exam.govtRule.totalWords,
       correctWords: exam.govtRule.correctWords,
@@ -379,12 +382,12 @@ export function TypingStage({
     });
   };
 
-  // Timer tick
+  // Timer tick (tracks elapsed time; only counts down and auto-finishes for timed sessions)
   useEffect(() => {
     if (!startedAt || finished) return;
     const id = window.setInterval(() => {
       const nowElapsed = (Date.now() - startedAt) / 1000;
-      if (nowElapsed >= session.durationSec) {
+      if (!session.untimed && nowElapsed >= session.durationSec) {
         setElapsedSec(session.durationSec);
         if (viewMode === 'paper') {
           finishPaperSession(typedKeys, backspaceUsed, session.durationSec);
@@ -684,32 +687,41 @@ export function TypingStage({
             </button>
           </div>
 
-          {/* Duration selector */}
-          <div
-            className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#211C13]"
-            role="group"
-            aria-label="Test duration"
-          >
-            {[
-              { label: '1m', value: 60 },
-              { label: '3m', value: 180 },
-              { label: '5m', value: 300 },
-              { label: '10m', value: 600 },
-            ].map((opt) => (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => onChangeDuration(opt.value)}
-                className={`px-2 py-1 text-xs font-mono-nums font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  session.durationSec === opt.value
-                    ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+          {/* Duration selector (hidden for untimed beginner lessons) */}
+          {session.untimed ? (
+            <div
+              className="px-2.5 py-1.5 rounded-lg bg-slate-200/70 dark:bg-[#211C13] text-xs font-medium text-slate-700 dark:text-slate-200 whitespace-nowrap shrink-0"
+              data-testid="untimed-indicator"
+            >
+              Untimed · Self-paced
+            </div>
+          ) : (
+            <div
+              className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#211C13]"
+              role="group"
+              aria-label="Test duration"
+            >
+              {[
+                { label: '1m', value: 60 },
+                { label: '3m', value: 180 },
+                { label: '5m', value: 300 },
+                { label: '10m', value: 600 },
+              ].map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => onChangeDuration(opt.value)}
+                  className={`px-2 py-1 text-xs font-mono-nums font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    session.durationSec === opt.value
+                      ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Rule Preset selector (Strict / Standard / Lenient) */}
           <div
@@ -869,7 +881,9 @@ export function TypingStage({
             )}
             <span aria-hidden="true">·</span>
             <span className="tabular-nums whitespace-nowrap">
-              Target {session.targetWpm} WPM · ≤{activeRule.maxErrorPct}% err
+              {session.untimed
+                ? `Accuracy goal ${session.targetAccuracy}% · No time limit`
+                : `Target ${session.targetWpm} WPM · ≤${activeRule.maxErrorPct}% err`}
             </span>
           </div>
         </div>
@@ -930,15 +944,18 @@ export function TypingStage({
             </div>
           )}
           <div className="flex flex-col items-end min-w-[58px]">
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">Time</span>
+            <span className="text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              {session.untimed ? 'Timer' : 'Time'}
+            </span>
             <span
+              title={session.untimed ? `Elapsed: ${formatTimer(elapsedSec)}` : undefined}
               className={`text-xl font-semibold font-mono-nums leading-tight ${
-                startedAt && remainingSec <= 15
+                !session.untimed && startedAt && remainingSec <= 15
                   ? 'text-rose-600 dark:text-rose-400'
                   : 'text-[#0F766E] dark:text-[#2DD4BF]'
               }`}
             >
-              {formatTimer(remainingSec)}
+              {session.untimed ? 'Off' : formatTimer(remainingSec)}
             </span>
           </div>
         </div>
@@ -1140,9 +1157,11 @@ export function TypingStage({
                   <Keyboard className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
                   {typedKeys.length === 0 ? (
                     <span className="text-xs text-slate-500 dark:text-slate-400">
-                      {session.language === 'bn'
-                        ? 'Start typing directly on your English keyboard — Bijoy Bangla converts automatically right here.'
-                        : 'Start typing on your keyboard — the timer begins on your first keypress.'}
+                      {session.untimed
+                        ? 'No timer — take your time, follow the highlighted key and matching finger below.'
+                        : session.language === 'bn'
+                          ? 'Start typing directly on your English keyboard — Bijoy Bangla converts automatically right here.'
+                          : 'Start typing on your keyboard — the timer begins on your first keypress.'}
                     </span>
                   ) : (
                     <div
@@ -1255,17 +1274,32 @@ export function TypingStage({
                 )}
                 <div>
                   <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
-                    {finalResult.passed
-                      ? `PASS — Within ${activeRule.maxErrorPct}% Error Rule & Target Pace`
-                      : `FAIL — Below Target Pace or Exceeded ${activeRule.maxErrorPct}% Error Limit`}
+                    {session.untimed
+                      ? finalResult.passed
+                        ? 'Lesson Complete — Great Accuracy!'
+                        : 'Lesson Complete — Keep Practicing Accuracy'
+                      : finalResult.passed
+                        ? `PASS — Within ${activeRule.maxErrorPct}% Error Rule & Target Pace`
+                        : `FAIL — Below Target Pace or Exceeded ${activeRule.maxErrorPct}% Error Limit`}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                    {finalResult.title} ·{' '}
-                    {finalResult.language === 'bn' ? 'Bangla (Bijoy)' : 'English'} ·{' '}
-                    {activeRule.label} rule ·{' '}
-                    {finalResult.totalWords ?? 0} words ({finalResult.keystrokes} keystrokes ÷ 5) ·{' '}
-                    {finalResult.errorWords ?? finalResult.errors} wrong word(s), max{' '}
-                    {finalResult.maxAllowedErrors ?? 0} allowed ({activeRule.maxErrorPct}% rule) · Saved locally
+                    {session.untimed ? (
+                      <>
+                        {finalResult.title} ·{' '}
+                        {finalResult.language === 'bn' ? 'Bangla (Bijoy)' : 'English'} · Untimed ·{' '}
+                        {finalResult.accuracy}% key accuracy (goal {finalResult.targetAccuracy}%) ·{' '}
+                        {finalResult.errors} mistake(s) · Saved locally
+                      </>
+                    ) : (
+                      <>
+                        {finalResult.title} ·{' '}
+                        {finalResult.language === 'bn' ? 'Bangla (Bijoy)' : 'English'} ·{' '}
+                        {activeRule.label} rule ·{' '}
+                        {finalResult.totalWords ?? 0} words ({finalResult.keystrokes} keystrokes ÷ 5) ·{' '}
+                        {finalResult.errorWords ?? finalResult.errors} wrong word(s), max{' '}
+                        {finalResult.maxAllowedErrors ?? 0} allowed ({activeRule.maxErrorPct}% rule) · Saved locally
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
@@ -1319,7 +1353,10 @@ export function TypingStage({
                   {finalResult.netWpm}
                 </div>
                 <div className="text-[11px] font-mono-nums text-slate-400 dark:text-slate-500 mt-0.5">
-                  Raw {finalResult.grossWpm} · Target {finalResult.targetWpm}
+                  Raw {finalResult.grossWpm} ·{' '}
+                  {finalResult.durationSec === 0 || finalResult.targetWpm === 0
+                    ? 'Untimed'
+                    : `Target ${finalResult.targetWpm}`}
                 </div>
               </div>
               <div>
