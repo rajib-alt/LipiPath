@@ -1,26 +1,125 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Warm archival paper palette — bright yellowish cream (light) & warm sepia-amber parchment (dark) */
+@theme {
+  --color-slate-50: #faf3dc;
+  --color-slate-100: #f1e6c2;
+  --color-slate-200: #d8cba2;
+  --color-slate-300: #c0b07e;
+  --color-slate-400: #6b5a36;
+  --color-slate-500: #514225;
+  --color-slate-600: #3d311a;
+  --color-slate-700: #2e2412;
+  --color-slate-800: #4c402a;
+  --color-slate-900: #1b1509;
+  --color-slate-950: #100c05;
+}
+
 @layer base {
   :root {
     --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
     --font-bangla: 'Hind Siliguri', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --paper-bg: #f4eacb;
+    --paper-surface: #fffdf0;
+    --paper-recessed: #e8dbb4;
+    --paper-border: #c4b383;
+    --paper-ink: #1a1409;
+    --paper-muted: #4f4126;
+  }
+
+  html.dark {
+    --paper-bg: #32291a;
+    --paper-surface: #3f3422;
+    --paper-recessed: #272014;
+    --paper-border: #766646;
+    --paper-ink: #fff6d6;
+    --paper-muted: #e0cc98;
   }
 
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: var(--paper-bg);
+    color: var(--paper-ink);
   }
 
-  /* Optical compensation for dark mode legibility */
+  body {
+    background-color: var(--paper-bg);
+    color: var(--paper-ink);
+    min-height: 100vh;
+    /* Fine warm cotton paper grain (tiled SVG for smooth 60fps performance, zero external assets) */
+    background-image:
+      radial-gradient(ellipse at 18% 0%, rgba(255, 249, 212, 0.5) 0%, transparent 56%),
+      radial-gradient(ellipse at 85% 100%, rgba(210, 184, 118, 0.25) 0%, transparent 58%),
+      url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.55  0 0 0 0 0.44  0 0 0 0 0.20  0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 180px 180px;
+  }
+
   html.dark body {
-    letter-spacing: 0.006em;
+    letter-spacing: 0.008em;
+    background-color: var(--paper-bg);
+    color: var(--paper-ink);
+    /* Warm sepia-amber handmade paper grain (no cool charcoal speckle) */
+    background-image:
+      radial-gradient(ellipse at 18% 0%, rgba(235, 196, 108, 0.16) 0%, transparent 58%),
+      radial-gradient(ellipse at 84% 100%, rgba(196, 154, 68, 0.11) 0%, transparent 58%),
+      url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.85  0 0 0 0 0.72  0 0 0 0 0.42  0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: 100% 100%, 100% 100%, 180px 180px;
   }
 
   h1, h2, h3 {
     text-wrap: balance;
   }
+}
+
+/* Tactile fine paper sheet overlay for primary cards & typing stage */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.65  0 0 0 0 0.52  0 0 0 0 0.24  0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
+/* Brighter warm-amber dark surfaces + high-contrast text/borders across all components */
+html.dark .dark\:bg-\[\#292318\] { background-color: #32291a; }
+html.dark .dark\:bg-\[\#292318\]\/92 { background-color: rgba(50, 41, 26, 0.92); }
+html.dark .dark\:bg-\[\#362E20\] { background-color: #3f3422; }
+html.dark .dark\:bg-\[\#3D3424\] { background-color: #463a26; }
+html.dark .dark\:bg-\[\#241F15\] { background-color: #2b2316; }
+html.dark .dark\:bg-\[\#211C13\] { background-color: #2a2215; }
+html.dark .dark\:bg-\[\#3F3625\] { background-color: #4a3d28; }
+html.dark .dark\:bg-\[\#4C422E\] { background-color: #5a4b32; }
+
+html.dark .dark\:text-slate-100 { color: #fff8de; }
+html.dark .dark\:text-slate-200 { color: #f8ebc6; }
+html.dark .dark\:text-slate-300 { color: #ecdcad; }
+html.dark .dark\:text-slate-400 { color: #decb96; }
+html.dark .dark\:text-slate-500 { color: #ceb77f; }
+html.dark .dark\:text-slate-600 { color: #bda36b; }
+html.dark .dark\:text-white { color: #fffcf0; }
+
+html.dark .dark\:hover\:text-slate-100:hover { color: #fffbe8; }
+html.dark .dark\:hover\:text-slate-200:hover { color: #f9efd1; }
+html.dark .dark\:hover\:text-white:hover { color: #ffffff; }
+
+html.dark .dark\:border-slate-700,
+html.dark .dark\:border-slate-700\/80 { border-color: #84724e; }
+html.dark .dark\:border-slate-800,
+html.dark .dark\:border-slate-800\/80,
+html.dark .dark\:border-slate-800\/70 { border-color: #6b5c3e; }
+html.dark .dark\:divide-slate-800\/70 > :not(:last-child) { border-color: #5b4d33; }
+
+html.dark .dark\:bg-slate-800,
+html.dark .dark\:bg-slate-800\/70,
+html.dark .dark\:bg-slate-800\/80 { background-color: #4d402a; }
+
+/* Raise light-mode paper card sheen so cards sit warmly on cream-yellow paper */
+html:not(.dark) .bg-white {
+  background-color: #fffdf0;
 }
 
 .font-bangla {
@@ -51,10 +150,10 @@
   }
 }
 
-/* Subtle custom scrollbars for typing passage & history tables */
+/* Warm archival paper scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
@@ -62,10 +161,18 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.28);
+  background: rgba(112, 92, 52, 0.38);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.45);
+  background: rgba(112, 92, 52, 0.58);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(224, 198, 128, 0.38);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 198, 128, 0.58);
 }

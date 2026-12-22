@@ -370,9 +370,9 @@ export default function App() {
       </div>
 
       {/* Desktop Application Shell (>= 1024px) */}
-      <div className="hidden lg:flex min-h-screen flex-col bg-[#F8F9FA] dark:bg-[#0B1114] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+      <div className="hidden lg:flex min-h-screen flex-col text-slate-900 dark:text-slate-100 transition-colors duration-200">
         {/* Strict 3-Zone Top Bar Contract */}
-        <header className="w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-[#F8F9FA]/95 dark:bg-[#0B1114]/95 sticky top-0 z-30 backdrop-blur-sm">
+        <header className="w-full border-b border-slate-200 dark:border-slate-800 bg-[#F3EAD0]/92 dark:bg-[#292318]/92 sticky top-0 z-30 backdrop-blur-sm">
           <div className="max-w-[1200px] mx-auto px-6 h-14 flex items-center justify-between gap-8">
             <button
               type="button"
@@ -413,7 +413,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleQuickTest}
-                className="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#081312] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#1A150B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Quick Test
               </button>
@@ -452,7 +452,7 @@ export default function App() {
                 type="button"
                 onClick={toggleTheme}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#131B20] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#423927] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {theme === 'dark' ? (
                   <>

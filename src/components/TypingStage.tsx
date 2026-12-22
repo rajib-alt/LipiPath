@@ -624,7 +624,7 @@ export function TypingStage({
           {/* Language switcher (hidden during combined mock exam) */}
           {!mockExam && (
             <div
-              className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#141D22]"
+              className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#211C13]"
               role="group"
               aria-label="Typing language"
             >
@@ -633,7 +633,7 @@ export function TypingStage({
                 onClick={() => onSwitchLanguage('bn')}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   session.language === 'bn'
-                    ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                    ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -644,7 +644,7 @@ export function TypingStage({
                 onClick={() => onSwitchLanguage('en')}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   session.language === 'en'
-                    ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                    ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -655,7 +655,7 @@ export function TypingStage({
 
           {/* Mode toggle: Guided vs Paper Split */}
           <div
-            className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#141D22]"
+            className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#211C13]"
             role="group"
             aria-label="Typing view mode"
           >
@@ -664,7 +664,7 @@ export function TypingStage({
               onClick={() => onChangeViewMode('guided')}
               className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 viewMode === 'guided'
-                  ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                  ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -675,7 +675,7 @@ export function TypingStage({
               onClick={() => onChangeViewMode('paper')}
               className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 viewMode === 'paper'
-                  ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                  ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
@@ -686,7 +686,7 @@ export function TypingStage({
 
           {/* Duration selector */}
           <div
-            className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#141D22]"
+            className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#211C13]"
             role="group"
             aria-label="Test duration"
           >
@@ -702,7 +702,7 @@ export function TypingStage({
                 onClick={() => onChangeDuration(opt.value)}
                 className={`px-2 py-1 text-xs font-mono-nums font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   session.durationSec === opt.value
-                    ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                    ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                 }`}
               >
@@ -713,7 +713,7 @@ export function TypingStage({
 
           {/* Rule Preset selector (Strict / Standard / Lenient) */}
           <div
-            className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#141D22]"
+            className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#211C13]"
             role="group"
             aria-label="Exam rule preset"
           >
@@ -727,7 +727,7 @@ export function TypingStage({
                   title={cfg.description}
                   className={`px-2 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     rulePreset === presetKey
-                      ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                      ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
@@ -743,7 +743,7 @@ export function TypingStage({
           <button
             type="button"
             onClick={onOpenCustom}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-[#151F24] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-[#453B29] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <FilePlus2 className="w-3.5 h-3.5" />
             Custom Text
@@ -773,7 +773,7 @@ export function TypingStage({
                 onChange={(e) => onChangeSoundProfile(e.target.value as SoundProfile)}
                 aria-label="Mechanical switch sound profile"
                 title="Switch sound profile"
-                className="h-[28px] px-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11191E] text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0F766E] cursor-pointer"
+                className="h-[28px] px-2 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#362E20] text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0F766E] cursor-pointer"
               >
                 {SOUND_PROFILE_LIST.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -808,7 +808,7 @@ export function TypingStage({
             type="button"
             onClick={resetAll}
             aria-label="Restart typing session"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-[#151F24] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-white dark:hover:bg-[#453B29] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Restart
@@ -951,7 +951,7 @@ export function TypingStage({
           <div className="flex flex-col gap-3.5" data-testid="paper-split-stage">
             <div className="grid grid-cols-2 gap-4 items-stretch min-h-[430px]">
               {/* Left Pane: Printed Question Sheet */}
-              <div className="rounded-xl border border-slate-200 dark:border-slate-700/80 bg-[#FDFCF8] dark:bg-[#13191D] p-6 flex flex-col justify-between gap-4">
+              <div className="paper-texture rounded-xl border border-slate-300 dark:border-slate-700 bg-[#FBF5DF] dark:bg-[#3D3424] p-6 flex flex-col justify-between gap-4 shadow-xs">
                 <div className="flex flex-col gap-4">
                   <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
                     <span className="font-medium text-slate-700 dark:text-slate-200">
@@ -983,10 +983,10 @@ export function TypingStage({
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setIsFocused(false)}
                 onClick={() => stageRef.current?.focus()}
-                className={`relative rounded-xl border bg-white dark:bg-[#0F161A] p-6 flex flex-col justify-between gap-4 outline-none cursor-text transition-colors ${
+                className={`paper-texture relative rounded-xl border bg-white dark:bg-[#362E20] p-6 flex flex-col justify-between gap-4 outline-none cursor-text transition-colors shadow-xs ${
                   isFocused
-                    ? 'border-[#0F766E]/60 dark:border-[#2DD4BF]/50'
-                    : 'border-slate-200 dark:border-slate-800'
+                    ? 'border-[#0F766E]/80 dark:border-[#2DD4BF]/70'
+                    : 'border-slate-300 dark:border-slate-700'
                 }`}
                 aria-label="Blank exam typing document. Start typing directly on your keyboard."
               >
@@ -1047,7 +1047,7 @@ export function TypingStage({
                         Math.max(1, startedAt ? (Date.now() - startedAt) / 1000 : 1)
                       )
                     }
-                    className="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#081312] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="px-4 py-1.5 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#1A150B] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Finish &amp; Grade
                   </button>
@@ -1064,10 +1064,10 @@ export function TypingStage({
               onFocus={() => setIsFocused(true)}
               onBlur={() => setIsFocused(false)}
               onClick={() => stageRef.current?.focus()}
-              className={`relative rounded-xl border bg-white dark:bg-[#11191E] px-6 py-5 transition-colors outline-none cursor-text ${
+              className={`paper-texture relative rounded-xl border bg-white dark:bg-[#362E20] px-6 py-5 transition-colors outline-none cursor-text shadow-xs ${
                 isFocused
-                  ? 'border-slate-300 dark:border-slate-700'
-                  : 'border-slate-200 dark:border-slate-800'
+                  ? 'border-[#0F766E]/70 dark:border-[#2DD4BF]/60'
+                  : 'border-slate-300 dark:border-slate-700'
               }`}
               aria-label="Typing passage stage. Start typing directly on your physical keyboard."
             >
@@ -1094,15 +1094,15 @@ export function TypingStage({
                     .slice(tok.stepStart, Math.min(tok.stepEnd, stepStates.length))
                     .some((s) => s === 'wrong');
 
-                  let colorClass = 'text-slate-400 dark:text-slate-500';
+                  let colorClass = 'text-[#5A4C30] dark:text-[#D1C194]';
                   if (isDone) {
                     colorClass = hasAnyError
-                      ? 'text-rose-600 dark:text-rose-400 underline decoration-rose-400/80 underline-offset-4'
-                      : 'text-emerald-700 dark:text-emerald-400';
+                      ? 'text-rose-700 dark:text-rose-300 underline decoration-rose-500/90 underline-offset-4'
+                      : 'text-emerald-800 dark:text-emerald-300';
                   } else if (isActive) {
                     colorClass = hasAnyError
-                      ? 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 rounded-xs underline decoration-rose-500 decoration-2 underline-offset-[6px]'
-                      : 'text-slate-950 dark:text-white bg-teal-50 dark:bg-teal-950/50 rounded-xs underline decoration-[#0F766E] dark:decoration-[#2DD4BF] decoration-2 underline-offset-[6px]';
+                      ? 'text-rose-700 dark:text-rose-200 bg-rose-100 dark:bg-rose-950/60 rounded-xs underline decoration-rose-600 dark:decoration-rose-400 decoration-2 underline-offset-[6px]'
+                      : 'text-[#120E07] dark:text-[#FFF8E2] bg-[#DFF2EE] dark:bg-[#1E473E] rounded-xs underline decoration-[#0A6258] dark:decoration-[#3DE6D0] decoration-2 underline-offset-[6px]';
                   }
 
                   if (tok.isSpace) {
@@ -1164,7 +1164,7 @@ export function TypingStage({
             </div>
 
             {currentStep && (
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#11191E]">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#362E20]">
                 <div className="flex flex-wrap items-center gap-3 text-sm">
                   <span className="text-xs text-slate-500 dark:text-slate-400">Next key</span>
                   {session.language === 'bn' && currentToken && !currentToken.isSpace && (
@@ -1184,7 +1184,7 @@ export function TypingStage({
                               key={sIdx}
                               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-xs border ${
                                 isCur
-                                  ? 'bg-[#0F766E] dark:bg-[#14B8A6] text-white dark:text-[#081312] border-[#0F766E] dark:border-[#14B8A6] font-semibold'
+                                  ? 'bg-[#0F766E] dark:bg-[#14B8A6] text-white dark:text-[#1A150B] border-[#0F766E] dark:border-[#14B8A6] font-semibold'
                                   : isPast
                                     ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800'
                                     : 'bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
@@ -1200,7 +1200,7 @@ export function TypingStage({
                   )}
 
                   {(session.language === 'en' || currentToken?.isSpace) && (
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-[#0F766E] dark:bg-[#14B8A6] text-white dark:text-[#081312]">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-md font-mono text-xs font-semibold bg-[#0F766E] dark:bg-[#14B8A6] text-white dark:text-[#1A150B]">
                       {describeKeyStep(currentStep, session.language)}
                     </span>
                   )}
@@ -1245,7 +1245,7 @@ export function TypingStage({
       ) : (
         /* Completion Result Summary */
         finalResult && (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11191E] p-7 flex flex-col gap-6">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#362E20] p-7 flex flex-col gap-6">
             <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-start gap-3">
                 {finalResult.passed ? (
@@ -1291,7 +1291,7 @@ export function TypingStage({
                   <button
                     type="button"
                     onClick={() => mockExam.onContinueToEnglish!(finalResult, finalDiff)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#081312] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#1A150B] transition-colors cursor-pointer"
                   >
                     Continue to English Exam
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1301,7 +1301,7 @@ export function TypingStage({
                     <button
                       type="button"
                       onClick={onNextItem}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#081312] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#1A150B] transition-colors cursor-pointer"
                     >
                       {nextItemLabel || 'Next'}
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -1379,7 +1379,7 @@ export function TypingStage({
             </div>
 
             {/* Raw vs Net WPM & Bangla Unicode Cluster Breakdown */}
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-[#0D1418] border border-slate-200/70 dark:border-slate-800 text-xs font-mono-nums text-slate-600 dark:text-slate-300">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-[#221C13] border border-slate-200/70 dark:border-slate-800 text-xs font-mono-nums text-slate-600 dark:text-slate-300">
               <span>
                 Raw <strong className="text-slate-900 dark:text-slate-100">{finalResult.grossWpm}</strong>
                 {' − '}
@@ -1470,7 +1470,7 @@ export function TypingStage({
             {/* Combined Mock Exam Summary when finishing Stage 2 (English) */}
             {mockExam?.stage === 'en' && mockExam.bnCompleted && (
               <section
-                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F161A] p-5 flex flex-col gap-4"
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#231E15] p-5 flex flex-col gap-4"
                 data-testid="mock-combined-verdict"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">

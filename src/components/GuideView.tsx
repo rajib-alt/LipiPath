@@ -26,13 +26,13 @@ export function GuideView() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#141D22]">
+          <div className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#211C13]">
             <button
               type="button"
               onClick={() => setLanguage('bn')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
                 language === 'bn'
-                  ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                  ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400'
               }`}
             >
@@ -43,7 +43,7 @@ export function GuideView() {
               onClick={() => setLanguage('en')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
                 language === 'en'
-                  ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                  ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400'
               }`}
             >
@@ -67,9 +67,9 @@ export function GuideView() {
 
       {/* Selected Key Readout */}
       <div className="flex flex-col gap-5">
-        <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11191E] p-5 flex flex-wrap items-center justify-between gap-6">
+        <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#362E20] p-5 flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="w-16 h-16 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#172126] flex flex-col items-center justify-center shrink-0">
+            <div className="w-16 h-16 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#423826] flex flex-col items-center justify-center shrink-0">
               <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
                 {selectedKey.en.toUpperCase()}
               </span>
@@ -167,7 +167,7 @@ export function GuideView() {
           {BIJOY_CORE_RULES.map((rule) => (
             <div
               key={rule.title}
-              className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11191E] p-5 flex flex-col gap-1.5"
+              className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#362E20] p-5 flex flex-col gap-1.5"
             >
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {rule.title}
@@ -191,7 +191,7 @@ export function GuideView() {
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11191E]">
+        <div className="overflow-x-auto rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#362E20]">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -203,7 +203,7 @@ export function GuideView() {
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
               {COMMON_CONJUNCTS.map((item) => (
-                <tr key={item.conjunct} className="hover:bg-slate-50/70 dark:hover:bg-[#152026]/60 transition-colors">
+                <tr key={item.conjunct} className="hover:bg-slate-50/70 dark:hover:bg-[#433927]/60 transition-colors">
                   <td className="py-2.5 px-4 font-bangla text-xl font-semibold text-slate-900 dark:text-slate-100">
                     {item.conjunct}
                   </td>

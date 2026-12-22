@@ -29,7 +29,7 @@ export function WordDiffReview({
 
   return (
     <section
-      className={`rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#0D1418] flex flex-col gap-3 ${
+      className={`rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#221C13] flex flex-col gap-3 ${
         compact ? 'p-4' : 'p-5'
       }`}
       data-testid="word-diff-review"

@@ -2,9 +2,9 @@ import { Monitor } from 'lucide-react';
 
 export function DesktopGate() {
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-12 text-center bg-[#F8F9FA] dark:bg-[#0B1114] text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-12 text-center bg-[#F3EAD0] dark:bg-[#292318] text-slate-900 dark:text-slate-100">
       <div className="max-w-sm flex flex-col items-center gap-4">
-        <div className="w-12 h-12 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11191E] flex items-center justify-center text-[#0F766E] dark:text-[#2DD4BF]">
+        <div className="w-12 h-12 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#362E20] flex items-center justify-center text-[#0F766E] dark:text-[#2DD4BF]">
           <Monitor className="w-6 h-6" />
         </div>
         <div className="flex flex-col gap-1.5">

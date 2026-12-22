@@ -20,8 +20,8 @@ export function HandGuideSvg({ activeFinger, shiftFinger, compact = true }: Hand
 
   const fingerOpacity = (id: FingerId) => {
     if (isHighlighted(id)) return 1;
-    if (isShiftFinger(id)) return 0.78;
-    return 0.12;
+    if (isShiftFinger(id)) return 0.85;
+    return 0.16;
   };
 
   const fingerStroke = (id: FingerId) => {
@@ -32,14 +32,14 @@ export function HandGuideSvg({ activeFinger, shiftFinger, compact = true }: Hand
 
   const strokeOpacity = (id: FingerId) => {
     if (isHighlighted(id) || isShiftFinger(id)) return 1;
-    return 0.28;
+    return 0.44;
   };
 
   const height = compact ? 72 : 124;
 
   return (
     <div
-      className="flex items-center justify-center gap-16 sm:gap-28 text-slate-600 dark:text-slate-300 select-none"
+      className="flex items-center justify-center gap-16 sm:gap-28 text-slate-700 dark:text-slate-200 select-none"
       aria-label="Visual finger placement guide"
     >
       {/* Left Hand */}

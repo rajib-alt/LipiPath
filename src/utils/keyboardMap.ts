@@ -18,7 +18,7 @@ export const FINGER_INFO: Record<FingerId, FingerInfo> = {
     hand: 'left',
     zoneClass: 'border-b-2 border-b-rose-400/70 dark:border-b-rose-400/60',
     zoneBgLight: '#FFF1F2',
-    zoneBgDark: '#26181C',
+    zoneBgDark: '#3D2426',
     accentHex: '#E11D48',
   },
   'left-ring': {
@@ -27,7 +27,7 @@ export const FINGER_INFO: Record<FingerId, FingerInfo> = {
     hand: 'left',
     zoneClass: 'border-b-2 border-b-amber-400/80 dark:border-b-amber-400/60',
     zoneBgLight: '#FFFBEB',
-    zoneBgDark: '#241F14',
+    zoneBgDark: '#3B311E',
     accentHex: '#D97706',
   },
   'left-middle': {
@@ -36,7 +36,7 @@ export const FINGER_INFO: Record<FingerId, FingerInfo> = {
     hand: 'left',
     zoneClass: 'border-b-2 border-b-emerald-400/80 dark:border-b-emerald-400/60',
     zoneBgLight: '#ECFDF5',
-    zoneBgDark: '#12241F',
+    zoneBgDark: '#25352C',
     accentHex: '#059669',
   },
   'left-index': {
@@ -45,7 +45,7 @@ export const FINGER_INFO: Record<FingerId, FingerInfo> = {
     hand: 'left',
     zoneClass: 'border-b-2 border-b-sky-400/80 dark:border-b-sky-400/60',
     zoneBgLight: '#F0F9FF',
-    zoneBgDark: '#12212B',
+    zoneBgDark: '#263336',
     accentHex: '#0284C7',
   },
   'left-thumb': {
@@ -54,7 +54,7 @@ export const FINGER_INFO: Record<FingerId, FingerInfo> = {
     hand: 'left',
     zoneClass: 'border-b-2 border-b-teal-500/70 dark:border-b-teal-400/60',
     zoneBgLight: '#F0FDFA',
-    zoneBgDark: '#102423',
+    zoneBgDark: '#233630',
     accentHex: '#0F766E',
   },
   'right-thumb': {
@@ -63,7 +63,7 @@ export const FINGER_INFO: Record<FingerId, FingerInfo> = {
     hand: 'right',
     zoneClass: 'border-b-2 border-b-teal-500/70 dark:border-b-teal-400/60',
     zoneBgLight: '#F0FDFA',
-    zoneBgDark: '#102423',
+    zoneBgDark: '#233630',
     accentHex: '#0F766E',
   },
   'right-index': {
@@ -72,7 +72,7 @@ export const FINGER_INFO: Record<FingerId, FingerInfo> = {
     hand: 'right',
     zoneClass: 'border-b-2 border-b-indigo-400/80 dark:border-b-indigo-400/60',
     zoneBgLight: '#EEF2FF',
-    zoneBgDark: '#171B2B',
+    zoneBgDark: '#312C29',
     accentHex: '#4F46E5',
   },
   'right-middle': {
@@ -81,7 +81,7 @@ export const FINGER_INFO: Record<FingerId, FingerInfo> = {
     hand: 'right',
     zoneClass: 'border-b-2 border-b-emerald-400/80 dark:border-b-emerald-400/60',
     zoneBgLight: '#ECFDF5',
-    zoneBgDark: '#12241F',
+    zoneBgDark: '#25352C',
     accentHex: '#059669',
   },
   'right-ring': {
@@ -90,7 +90,7 @@ export const FINGER_INFO: Record<FingerId, FingerInfo> = {
     hand: 'right',
     zoneClass: 'border-b-2 border-b-amber-400/80 dark:border-b-amber-400/60',
     zoneBgLight: '#FFFBEB',
-    zoneBgDark: '#241F14',
+    zoneBgDark: '#3B311E',
     accentHex: '#D97706',
   },
   'right-pinky': {
@@ -99,7 +99,7 @@ export const FINGER_INFO: Record<FingerId, FingerInfo> = {
     hand: 'right',
     zoneClass: 'border-b-2 border-b-rose-400/70 dark:border-b-rose-400/60',
     zoneBgLight: '#FFF1F2',
-    zoneBgDark: '#26181C',
+    zoneBgDark: '#3D2426',
     accentHex: '#E11D48',
   },
 };

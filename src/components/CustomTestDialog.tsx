@@ -52,7 +52,7 @@ export function CustomTestDialog({
       aria-modal="true"
       aria-labelledby="custom-test-title"
     >
-      <div className="w-full max-w-xl rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131B20] p-6 shadow-xl">
+      <div className="w-full max-w-xl rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#423927] p-6 shadow-xl">
         <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h2 id="custom-test-title" className="text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -81,13 +81,13 @@ export function CustomTestDialog({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Ministry Mock Passage"
-                className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1418] text-sm font-normal text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
+                className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#221C13] text-sm font-normal text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
               />
             </label>
 
             <div className="flex flex-col gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-300">
               Language
-              <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#0D1418]">
+              <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100 dark:bg-[#221C13]">
                 <button
                   type="button"
                   onClick={() => {
@@ -96,7 +96,7 @@ export function CustomTestDialog({
                   }}
                   className={`h-7 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                     language === 'bn'
-                      ? 'bg-white dark:bg-[#1B272D] text-slate-900 dark:text-slate-100 shadow-xs'
+                      ? 'bg-white dark:bg-[#4A402C] text-slate-900 dark:text-slate-100 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
@@ -110,7 +110,7 @@ export function CustomTestDialog({
                   }}
                   className={`h-7 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                     language === 'en'
-                      ? 'bg-white dark:bg-[#1B272D] text-slate-900 dark:text-slate-100 shadow-xs'
+                      ? 'bg-white dark:bg-[#4A402C] text-slate-900 dark:text-slate-100 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
@@ -126,7 +126,7 @@ export function CustomTestDialog({
               <select
                 value={durationSec}
                 onChange={(e) => setDurationSec(Number(e.target.value))}
-                className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1418] text-sm font-normal text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
+                className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#221C13] text-sm font-normal text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
               >
                 <option value={60}>1 minute</option>
                 <option value={120}>2 minutes</option>
@@ -144,7 +144,7 @@ export function CustomTestDialog({
                 max={120}
                 value={targetWpm}
                 onChange={(e) => setTargetWpm(Number(e.target.value))}
-                className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1418] text-sm font-normal tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
+                className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#221C13] text-sm font-normal tabular-nums text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
               />
             </label>
           </div>
@@ -163,7 +163,7 @@ export function CustomTestDialog({
                   ? 'এখানে যেকোনো বাংলা অনুচ্ছেদ পেস্ট করুন...'
                   : 'Paste any English paragraph or office memo here...'
               }
-              className={`p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1418] text-sm font-normal text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0F766E] resize-none ${
+              className={`p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#221C13] text-sm font-normal text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-[#0F766E] resize-none ${
                 language === 'bn' ? 'font-bangla text-base' : ''
               }`}
             />
@@ -185,7 +185,7 @@ export function CustomTestDialog({
             </button>
             <button
               type="submit"
-              className="px-4 py-2 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#081312] transition-colors cursor-pointer"
+              className="px-4 py-2 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#1A150B] transition-colors cursor-pointer"
             >
               Start Test
             </button>

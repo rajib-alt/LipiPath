@@ -81,13 +81,13 @@ export function LessonsView({ defaultLanguage, results, onStartLesson }: Lessons
           </p>
         </div>
 
-        <div className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#141D22]" role="group" aria-label="Lesson language filter">
+        <div className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#211C13]" role="group" aria-label="Lesson language filter">
           <button
             type="button"
             onClick={() => setTab('bn')}
             className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
               tab === 'bn'
-                ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
@@ -98,7 +98,7 @@ export function LessonsView({ defaultLanguage, results, onStartLesson }: Lessons
             onClick={() => setTab('en')}
             className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
               tab === 'en'
-                ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
@@ -109,7 +109,7 @@ export function LessonsView({ defaultLanguage, results, onStartLesson }: Lessons
             onClick={() => setTab('drills')}
             className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
               tab === 'drills'
-                ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
@@ -132,7 +132,7 @@ export function LessonsView({ defaultLanguage, results, onStartLesson }: Lessons
                 return (
                   <div
                     key={lesson.id}
-                    className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11191E] p-5 flex flex-col justify-between gap-4 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
+                    className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#362E20] p-5 flex flex-col justify-between gap-4 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
                   >
                     <div className="flex flex-col gap-2">
                       <div className="flex items-start justify-between gap-3">
@@ -187,7 +187,7 @@ export function LessonsView({ defaultLanguage, results, onStartLesson }: Lessons
                       <button
                         type="button"
                         onClick={() => onStartLesson(lesson)}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#081312] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#1A150B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                       >
                         Practice
                         <ArrowRight className="w-3.5 h-3.5" />

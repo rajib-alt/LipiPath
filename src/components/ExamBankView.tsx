@@ -43,7 +43,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
       </div>
 
       {/* Combined Mock Exam (BN -> EN) Launcher */}
-      <section className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11191E] p-5 flex flex-wrap items-center justify-between gap-4">
+      <section className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#362E20] p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-1 max-w-xl">
           <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
             Combined Mock Exam (Bangla → English)
@@ -57,7 +57,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
             value={mockGrade}
             onChange={(e) => setMockGrade(e.target.value as GradeLevel)}
             aria-label="Select grade for combined mock exam"
-            className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0D1418] text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
+            className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#221C13] text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
           >
             <option value="Grade 16">Grade 16</option>
             <option value="Grade 15">Grade 15</option>
@@ -67,7 +67,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
           <button
             type="button"
             onClick={() => onStartMockExam(mockGrade)}
-            className="inline-flex items-center gap-1.5 h-9 px-4 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#081312] transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 h-9 px-4 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#1A150B] transition-colors cursor-pointer whitespace-nowrap"
           >
             Start Full Mock Exam
             <ArrowRight className="w-3.5 h-3.5" />
@@ -86,7 +86,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11191E]">
+        <div className="overflow-x-auto rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#362E20]">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -100,7 +100,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 text-xs sm:text-sm">
               {GRADE_BENCHMARKS.map((g) => (
-                <tr key={g.grade} className="hover:bg-slate-50/70 dark:hover:bg-[#152026]/60 transition-colors">
+                <tr key={g.grade} className="hover:bg-slate-50/70 dark:hover:bg-[#433927]/60 transition-colors">
                   <td className="py-3 px-4 font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">
                     {g.grade}
                   </td>
@@ -134,7 +134,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
             </span>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11191E]">
+          <div className="overflow-x-auto rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#362E20]">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -147,7 +147,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 text-xs sm:text-sm font-mono-nums">
                 {GOVT_ERROR_RULE_TABLE.map((row) => (
-                  <tr key={row.wpm} className="hover:bg-slate-50/70 dark:hover:bg-[#152026]/60 transition-colors">
+                  <tr key={row.wpm} className="hover:bg-slate-50/70 dark:hover:bg-[#433927]/60 transition-colors">
                     <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-slate-100">
                       {row.wpm} WPM
                     </td>
@@ -204,7 +204,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             {/* Language filter */}
-            <div className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#141D22]" role="group" aria-label="Filter passages by language">
+            <div className="flex items-center p-1 rounded-lg bg-slate-200/70 dark:bg-[#211C13]" role="group" aria-label="Filter passages by language">
               {([
                 { id: 'all', label: 'All' },
                 { id: 'bn', label: 'Bangla' },
@@ -216,7 +216,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
                   onClick={() => setLangFilter(opt.id)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                     langFilter === opt.id
-                      ? 'bg-white dark:bg-[#1F2C33] text-slate-900 dark:text-slate-100 shadow-xs'
+                      ? 'bg-white dark:bg-[#4C422E] text-slate-900 dark:text-slate-100 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
@@ -230,7 +230,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
               value={gradeFilter}
               onChange={(e) => setGradeFilter(e.target.value as 'all' | GradeLevel)}
               aria-label="Filter by grade"
-              className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11191E] text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
+              className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#362E20] text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
             >
               <option value="all">All Grades (13–16)</option>
               <option value="Grade 16">Grade 16</option>
@@ -248,13 +248,13 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search ministry, post..."
               aria-label="Search exam passages"
-              className="w-full h-9 pl-9 pr-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11191E] text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
+              className="w-full h-9 pl-9 pr-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#362E20] text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F766E]"
             />
           </div>
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11191E] p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#362E20] p-10 text-center text-sm text-slate-500 dark:text-slate-400">
             No exam passages match those filters. Try clearing your search or selecting All Grades.
           </div>
         ) : (
@@ -262,7 +262,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
             {filtered.map((exam) => (
               <div
                 key={exam.id}
-                className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#11191E] p-5 flex flex-col justify-between gap-4 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
+                className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#362E20] p-5 flex flex-col justify-between gap-4 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
               >
                 <div className="flex flex-col gap-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
@@ -303,7 +303,7 @@ export function ExamBankView({ onStartExam, onStartMockExam }: ExamBankViewProps
                   <button
                     type="button"
                     onClick={() => onStartExam(exam)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#081312] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-[#0F766E] hover:bg-[#115E59] dark:bg-[#14B8A6] dark:hover:bg-[#2DD4BF] text-white dark:text-[#1A150B] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Start Exam
                     <ArrowRight className="w-3.5 h-3.5" />

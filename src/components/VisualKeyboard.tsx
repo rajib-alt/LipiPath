@@ -49,7 +49,7 @@ export function VisualKeyboard({
     <div className="w-full flex flex-col gap-2">
       {/* Keyboard Shell */}
       <div
-        className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-[#0F161A] p-2 sm:p-2.5"
+        className="paper-texture w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[#EAE0C0] dark:bg-[#241F15] p-2 sm:p-2.5 shadow-xs"
         aria-label={heatmapStats ? 'Per-key accuracy heatmap keyboard' : 'Interactive on-screen keyboard'}
       >
         <div className="flex flex-col gap-1">
@@ -73,7 +73,7 @@ export function VisualKeyboard({
                 const mainEn = isShiftActive ? keyDef.enShift : keyDef.en;
 
                 let stateClasses =
-                  'bg-white dark:bg-[#172126] text-slate-800 dark:text-slate-100 border-slate-200/90 dark:border-slate-700/80';
+                  'bg-[#FFFDF3] dark:bg-[#3F3625] text-[#1A150B] dark:text-[#FFF5D6] border-[#C9BB92] dark:border-[#786848]';
 
                 if (heatmapStats) {
                   if (heatLevel === 'high') {
@@ -91,7 +91,7 @@ export function VisualKeyboard({
                   }
                 } else if (isTarget) {
                   stateClasses =
-                    'bg-[#0F766E] dark:bg-[#14B8A6] text-white dark:text-[#081312] border-[#0F766E] dark:border-[#14B8A6] shadow-sm';
+                    'bg-[#0F766E] dark:bg-[#14B8A6] text-white dark:text-[#1A150B] border-[#0F766E] dark:border-[#14B8A6] shadow-sm';
                 } else if (isShiftTarget) {
                   stateClasses =
                     'bg-teal-600/15 dark:bg-teal-400/20 text-[#0F766E] dark:text-[#5EEAD4] border-[#0F766E] dark:border-[#2DD4BF]';
@@ -116,8 +116,8 @@ export function VisualKeyboard({
                       <span
                         className={`absolute top-[3px] left-[5px] text-[9px] font-mono leading-none ${
                           isTarget && !heatmapStats
-                            ? 'text-white/85 dark:text-[#081312]/80'
-                            : 'text-slate-400 dark:text-slate-500'
+                            ? 'text-white/90 dark:text-[#1A150B]/85'
+                            : 'text-[#5C4E32] dark:text-[#DECDA0]'
                         }`}
                       >
                         {showBangla
@@ -149,8 +149,8 @@ export function VisualKeyboard({
                         <span
                           className={`absolute top-[3px] right-[5px] text-[9px] font-bangla leading-none ${
                             isTarget && !heatmapStats
-                              ? 'text-white/75 dark:text-[#081312]/70'
-                              : 'text-slate-400 dark:text-slate-500'
+                              ? 'text-white/85 dark:text-[#1A150B]/80'
+                              : 'text-[#5C4E32] dark:text-[#DECDA0]'
                           }`}
                         >
                           {altBn}
@@ -176,8 +176,8 @@ export function VisualKeyboard({
                       <span
                         className={`absolute bottom-[3px] left-1/2 -translate-x-1/2 w-3 h-[2px] rounded-full ${
                           isTarget && !heatmapStats
-                            ? 'bg-white/90 dark:bg-[#081312]/90'
-                            : 'bg-slate-400 dark:bg-slate-500'
+                            ? 'bg-white/90 dark:bg-[#1A150B]/90'
+                            : 'bg-[#6A5A3A] dark:bg-[#D8C594]'
                         }`}
                         aria-hidden="true"
                       />
